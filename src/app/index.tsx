@@ -1,98 +1,68 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { StatusBar } from "expo-status-bar";
+import { View,Text, Pressable } from "react-native";
+import LoginForm from "@/components/features/auth/LoginForm";
+import BannerAuth from "@/components/features/auth/BannerAuth";
+import { useFonts } from "expo-font";
+import {
+  Roboto_800ExtraBold
+} from "@expo-google-fonts/roboto";
+import AuthButton from "@/components/ui/AuthButton";
+import GoogleButton from "@/components/ui/icons/GoogleIcon";
+import { router } from "expo-router";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
+export default function App() {
+  const [fontLoaded] = useFonts({
+    Roboto_800ExtraBold,
+  })
+  if(!fontLoaded){
+    return null
   }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
+    <View className="h-full bg-[#1f1f1f] relative">
+      <StatusBar style="light" />
+      <View className="relative overflow-hidden">
+        <BannerAuth 
+          login={true}
+          slogan={true}
+        />
+        <LoginForm />
+        <View className="px-5 flex-row my-[20px] items-center justify-center">
+          <View className="w-[45%] h-[1px] bg-[#f0f6fc]"></View>
+          <Text className="w-[10%] text-center text-[#f0f6fc] text-[12px]" style={{fontFamily: "Roboto_800ExtraBold"}}>O</Text>
+          <View className="w-[45%] h-[1px] bg-[#f0f6fc]"></View>
+        </View>
+        <View className="px-5">
+          <AuthButton
+            google={true}
+            ImageButton={GoogleButton}
+            accion={() => router.navigate({
+              pathname: "/home"
+            })}
+          />
+        </View>
+      </View>
+      <View className="h-[40px] flex-row justify-center absolute bottom-[60px] left-1/2 transform -translate-x-1/2">
+        <Text 
+          className="text-[#F0F6FC] text-[12px]"
+          style={{fontFamily: "Roboto_400Regular"}}
+          >
+          ¿No tienes una cuenta?
+        </Text>
+        <Pressable
+          className="h-[40px]"
+          onPress={() => router.navigate({
+            pathname: "/register",
+          })}
+        >
+          <Text
+            className="text-[#ADFF2F] text-[12px] ml-[5px]"
+            style={{fontFamily: "Roboto_800ExtraBold"}}
+          >
+            Registrate.
+          </Text>
+        </Pressable>
+      </View>
+    </View>
   );
 }
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
-});

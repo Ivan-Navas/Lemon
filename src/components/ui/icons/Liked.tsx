@@ -1,0 +1,14 @@
+import Svg, { Path, SvgProps } from "react-native-svg"
+const Liked = (props: SvgProps) => (
+  <Svg
+    width={512}
+    height={512}
+    fill="#1f1f1f"
+    viewBox="0 0 24 24"
+    {...props}
+  >
+    <Path d="M11.29 20.69c.2.2.45.29.71.29s.51-.1.71-.29l7.5-7.5c2.35-2.35 2.35-6.05 0-8.41-2.29-2.29-5.84-2.35-8.21-.2-2.36-2.15-5.91-2.09-8.21.2-2.35 2.36-2.35 6.06 0 8.41z" />
+  </Svg>
+)
+export default Liked
+
