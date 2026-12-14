@@ -11,4 +11,6 @@ export { default as TopAnimeCard } from "./TopAnimeCard"
 export { default as CategoriesOptionCard } from "./CategoriesOptionCard"
 export { default as AnimeExplorerCard } from "./AnimeExplorerCard"
 export { default as AnimeLikeCard } from "./AnimeLikeCard"
+export { default as InputReview } from "./InputReview"
+export { default as SelectStars } from "./SelectStars"
 
